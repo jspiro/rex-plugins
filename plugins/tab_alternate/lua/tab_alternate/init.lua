@@ -4,7 +4,7 @@
 --   { "jspiro/rex-plugins", subdir = "plugins/tab_alternate", main = "tab_alternate" }
 --
 -- Options: key (default "ctrl+tab"; false binds nothing),
---          cross_session (default false; true also jumps to tabs in other sessions).
+--          cross_session (default true; false stays in the current session).
 
 local M = {}
 
@@ -134,7 +134,7 @@ function M.setup(opts, ctx)
     name     = "tab_alternate",
     title    = "Alternate Last Two Tabs",
     category = "Tabs",
-    run      = function(ctx) alternate(ctx, opts.cross_session) end,
+    run      = function(ctx) alternate(ctx, opts.cross_session ~= false) end,
   }
   if key then rex.bind(key, "tab_alternate") end
 end

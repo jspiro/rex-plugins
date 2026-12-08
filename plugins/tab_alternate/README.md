@@ -21,10 +21,25 @@ Pass them as `opts` in the spec:
   "jspiro/rex-plugins", subdir = "plugins/tab_alternate", main = "tab_alternate",
   opts = {
     key = "ctrl+tab",       -- the key to bind; false binds nothing
-    cross_session = false,  -- true also jumps back to tabs in other sessions
+    cross_session = true,   -- false stays in the current session
   },
 },
 ```
+
+### `cross_session`
+
+With `true`, the default, the previous tab can be in another session, so
+Ctrl+Tab works like Alt+Tab across everything open on a host. Go from tab A to
+tab C in one session, then from X to Z in another, and it toggles between Z
+and C.
+
+With `false`, Ctrl+Tab stays in the session you are in. It toggles between
+your two most recent tabs there. Switch to another session and press it, and
+it toggles that session's tabs instead. In a session with one tab it does
+nothing.
+
+Either way it stays on one host: your Mac's sessions, or one remote host's
+sessions, because each host keeps its own focus history.
 
 It also appears in the command palette as "Alternate Last Two Tabs", and can be
 run with `rex do tab_alternate`.
