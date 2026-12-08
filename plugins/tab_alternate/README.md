@@ -31,13 +31,20 @@ run with `rex do tab_alternate`.
 
 ## How it works
 
-It uses the server's per-client focus history (`focus_history.reverse`) to go
-back to the most recent tab other than the current one, then asks the app to
-show it with `session.select`. The app keeps its own visible tab, so the second
-step is needed.
+The first press asks Rex's focus history (`focus_history.reverse`) for the most
+recent other tab, then remembers that tab and the current one as a pair. Later
+presses flip between the pair, so the app's own tab changes can't pull it
+elsewhere. Moving to a tab outside the pair starts a new one on the next press.
+The pair is kept in Amber's data directory for the plugin.
+
+It shows the tab with the app's Go to Session action. For a session on a remote
+host it asks the app through its connection to that host, which needs Remote
+Control turned on in the app's settings.
 
 ## Caveats
 
 - Binding Ctrl+Tab replaces Rex's default "Show Next Tab" on that key.
   Cmd+Shift+] still shows the next tab.
+- Each host keeps its own focus history, so Ctrl+Tab switches between tabs on
+  one host at a time: your Mac's sessions, or one remote host's sessions.
 - Tested with the Rex 1.0.2-preview.1 server and Rex for Mac 1.0.1-preview.1.
