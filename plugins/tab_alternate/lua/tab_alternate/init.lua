@@ -1,7 +1,7 @@
 -- tab_alternate: switch between the two most recently used tabs in Rex.
 --
--- Installed by rex-plugins' install.sh, which adds to init.lua:
---   dofile(".../plugins/tab_alternate/init.lua").setup{}
+-- An Amber plugin (https://github.com/rawnly/amber):
+--   { "jspiro/rex-plugins", subdir = "plugins/tab_alternate", main = "tab_alternate" }
 --
 -- Options: key (default "ctrl+tab"; false binds nothing),
 --          cross_session (default false; true also jumps to tabs in other sessions).
@@ -24,7 +24,9 @@ local function alternate(ctx, cross_session)
   end
 end
 
-function M.setup(opts)
+---@param opts? table
+---@param ctx? AmberPluginContext
+function M.setup(opts, ctx)
   opts = opts or {}
   local key = opts.key
   if key == nil then key = "ctrl+tab" end

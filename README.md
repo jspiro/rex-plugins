@@ -1,6 +1,7 @@
 # rex-plugins
 
-Extensions for [Rex](https://www.superlogical.com/rex), written in Lua.
+Extensions for [Rex](https://www.superlogical.com/rex), written in Lua and
+installed with [Amber](https://github.com/rawnly/amber), the Rex plugin manager.
 
 | Plugin | What it does |
 | --- | --- |
@@ -8,21 +9,15 @@ Extensions for [Rex](https://www.superlogical.com/rex), written in Lua.
 
 ## Install a plugin
 
-```sh
-git clone https://github.com/jspiro/rex-plugins ~/Coding/rex-plugins
-~/Coding/rex-plugins/install.sh <plugin>               # dry run: shows the change
-~/Coding/rex-plugins/install.sh <plugin> --no-dry-run  # links it and reloads Rex
-```
-
-`install.sh` links `~/.config/rex/plugins/<plugin>` to the checkout, so
-`git pull` updates every installed plugin, and adds a marked block to
-`init.lua` that loads it:
+With Amber set up, add the plugin to `amber.setup` in your Rex `init.lua`:
 
 ```lua
--- >>> rex-plugins: tab_alternate >>>
-dofile("/Users/you/.config/rex/plugins/tab_alternate/init.lua").setup{}
--- <<< rex-plugins: tab_alternate <<<
+amber.setup({
+  plugins = {
+    { "jspiro/rex-plugins", subdir = "plugins/tab_alternate", main = "tab_alternate" },
+  },
+})
 ```
 
-Add `--uninstall` to remove the block and the link. It honors `REX_CONFIG`
-and `XDG_CONFIG_HOME`.
+Then run `amber install`. Each plugin lives in `plugins/<name>/lua/<name>/`,
+so declare `subdir` and `main` as above.

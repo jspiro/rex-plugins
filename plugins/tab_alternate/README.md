@@ -5,23 +5,25 @@ tabs, like Alt+Tab for windows. Press it again to go back.
 
 ## Install
 
-```sh
-git clone https://github.com/jspiro/rex-plugins ~/Coding/rex-plugins
-~/Coding/rex-plugins/install.sh tab_alternate               # shows the change
-~/Coding/rex-plugins/install.sh tab_alternate --no-dry-run  # makes it
-```
+With [Amber](https://github.com/rawnly/amber), add to `amber.setup` in your
+Rex `init.lua`, then run `amber install`:
 
-To change the options, edit the `setup{}` call in the block it adds to
-`init.lua`. Update with `git pull` and `rex config reload`. Remove with
-`install.sh tab_alternate --uninstall --no-dry-run`.
+```lua
+{ "jspiro/rex-plugins", subdir = "plugins/tab_alternate", main = "tab_alternate" },
+```
 
 ## Options
 
+Pass them as `opts` in the spec:
+
 ```lua
-require("tab_alternate").setup{
-  key = "ctrl+tab",       -- the key to bind; false binds nothing
-  cross_session = false,  -- true also jumps back to tabs in other sessions
-}
+{
+  "jspiro/rex-plugins", subdir = "plugins/tab_alternate", main = "tab_alternate",
+  opts = {
+    key = "ctrl+tab",       -- the key to bind; false binds nothing
+    cross_session = false,  -- true also jumps back to tabs in other sessions
+  },
+},
 ```
 
 It also appears in the command palette as "Alternate Last Two Tabs", and can be
